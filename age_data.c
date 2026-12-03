@@ -90,9 +90,9 @@ void lancerModeAge(char* nom_fichier){
 	// Verification si la liste chainee marche
 	NoeudAge *test= tete;
 	while(test!=NULL){
-		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d , test->age, test->h_cond, test->f_piet);
+		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d , test->age, test->h_cond, test->f_piet");
 		test= test->suivant;
-	
+	}
 	
 	int continuer=1; //1= continuer, 0= quitter
 	while(continuer==1){
