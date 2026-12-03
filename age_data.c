@@ -1,1 +1,124 @@
+#include "age_data.h"
 
+// ajoute 1 au bon compteur dans le chainon n
+void incrementer_compteur( Noeud *n, int type, int genre){
+	if(genre==1){
+		if(type==1) n->h_cond++;
+		if(type==2) n->h_pass++;
+		if(type==3) n->h_piet++;
+	}else if(genre==2){
+		if(type==1) n->f_cond++;
+		if(type==2) n->f_pass++;
+		if(type==3) n->f_piet++;
+	}
+}
+
+//Cherche l'age dans la liste triée
+NoeudAge* ajouter_personne(NoeudAge *tete, int age, int type, int genre){
+	NoeudAge *precedent=NULL;
+	NoeudAge *temp=tete;
+	while(temp != NULL && temp->age < age){
+		precedent=temp;
+		temp= temp->suivant;
+	}
+	if(temp != NULL && temp->age==age){
+		incrementer_compteur(temp, type, genre);
+		return tete;
+	}
+	NoeudAge *nouveau= malloc(sizeof(NoeudAge));
+	if(nouveau==NULL){
+		return NULL;
+	}
+	nouveau->age= age;
+	nouveau->h_cond=0; nouveau->h_pass=0; nouveau->h_piet=0;
+	nouveau->f_cond=0; nouveau->f_pass=0; nouveau->f_piet=0;
+	incrementer_compteur(nouveau, type, genre);
+	nouveau->suivant= temp;
+	if(precedent==NULL){
+		return nouveau;
+	}else{
+		precedent->suivant=nouveau;
+		return tete;
+	}
+}
+// compte le nombre de personnes dans un chainon correspondant aux filtres choisis
+int compter_noeud(Noeud *n, int	filtre_genre, int filtre_type){
+	int total=0;
+	if(filtre_genre==0 || filtre_genre==1){
+		if(filtre_type==0 || filtre_type==1){
+			total= total + n->h_cond;
+		}
+		if(filtre_type==0 || filtre_type==2){
+			total= total + n->h_pass;
+		}
+		if(filtre_type==0 || filtre_type==3){
+			total= total + n->h_piet;
+		}
+	}
+	if(filtre_genre==0 || filtre_genre==2){
+		if(filtre_type==0 || filtre_type==1){
+			total= total + n->f_cond;
+		}
+		if(filtre_type==0 || filtre_type==2){
+			total= total + n->f_pass;
+		}
+		if(filtre_type==0 || filtre_type==3){
+			total= total + n->f_piet;
+		}
+	}
+	return total;
+}
+	
+void lancerModeAge(char* nom_fichier){
+	File *f= fopen(nom_fichier, "r")
+	if(f==NULL){
+		exit(1);
+	}
+	char temp[1000];
+	fgets(temp, 999, f);
+	NoeudAge *tete=NULL;
+	int annee, id, loc, type, graviter, genre, naissance, trajet;
+	char vehicule[50];
+	while(fscanf(f, "%d;%d;%s;%d;%d;%d;%d;%d;%d", &annee, &id, vehicule, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
+		int age= annee-naissance;
+		if(age>= 0 && age<=120){
+			tete= ajouter_personne(tete, age, type, genre);
+		}
+	}
+	fclose(f);
+	
+	// Verification si la liste chainee marche
+	NoeudAge *test= tete;
+	while(test!=NULL){
+		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d , test->age, test->h_cond, test->f_piet);
+		test= test->suivant;
+	
+	
+	int continuer=1; //1= continuer, 0= quitter
+	while(continuer==1){
+		int filtre_genre=0;
+		int filtre_type=0;
+		printf("Filtre genre: ( 0: Tous, 1: Homme, 2: Femme ) : ");
+		scanf("%d", &filtre_genre);
+		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : );
+		scanf("%d", &filtre_type);
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
