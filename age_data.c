@@ -102,7 +102,43 @@ void lancerModeAge(char* nom_fichier){
 		scanf("%d", &filtre_genre);
 		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : );
 		scanf("%d", &filtre_type);
+	    int total_general= 0;
+		NoeudAge *temp= tete;
+		while( temp!= NULL){
+			total_general= total_general + compter_noeud(temp, filtre_genre, filtre_type);
+			temp=temp->suivant;
+		}
+		
+		if(total_general==0){
+			printf("Aucune donnee");
+		}else{
+			printf(" Total concerne: %d personnes", total_general);
+			temp=tete;
+			while(temp!=NULL){
+				int nb= compter_noeud(temp, filtre_genre, filtre_type);
+				if(nb>0){
+					float pourcentage = (nb * 100.0) / total_general;
+					printf("%d ans | %.2f | ", temp->age, pourcentage);
+					
+					int nb_hashtag= (nb * 100) / total_general;
+					for(i=0; i<nb_hashtag; i++){
+						printf("#");
+					}
+					printf("/n");
+				}
+				temp= temp->suivant;
+			}
+		}
+		printf("Faire une autre recherche ? (1: oui, 0: non, quitter) : ");
+		scanf("%d", &continuer);
+	}
 	
+	while(tete!=NULL){
+		NoeudAge *supprimer= tete;
+		tete=tete->suivant;
+		free(supprimer);
+	}
+}
 	
 	
 	
