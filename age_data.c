@@ -70,7 +70,7 @@ int compter_noeud(NoeudAge *n, int	filtre_genre, int filtre_type){
 }
 	
 void lancerModeAge(char* nom_fichier){
-	FILE *f= fopen(nom_fichier, "r")
+	FILE *f= fopen(nom_fichier, "r");
 	if(f==NULL){
 		exit(1);
 	}
