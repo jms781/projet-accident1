@@ -70,7 +70,7 @@ int compter_noeud(NoeudAge *n, int	filtre_genre, int filtre_type){
 }
 	
 void lancerModeAge(char* nom_fichier){
-	File *f= fopen(nom_fichier, "r")
+	FILE *f= fopen(nom_fichier, "r")
 	if(f==NULL){
 		exit(1);
 	}
@@ -90,7 +90,7 @@ void lancerModeAge(char* nom_fichier){
 	// Verification si la liste chainee marche
 	NoeudAge *test= tete;
 	while(test!=NULL){
-		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d , test->age, test->h_cond, test->f_piet");
+		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d " , test->age, test->h_cond, test->f_piet);
 		test= test->suivant;
 	}
 	
@@ -101,7 +101,7 @@ void lancerModeAge(char* nom_fichier){
 		int filtre_type=0;
 		printf("Filtre genre: ( 0: Tous, 1: Homme, 2: Femme ) : ");
 		scanf("%d", &filtre_genre);
-		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : );
+		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : ");
 		scanf("%d", &filtre_type);
 		
 		int total_general= 0;
@@ -123,7 +123,7 @@ void lancerModeAge(char* nom_fichier){
 					printf("%d ans | %.2f | ", temp->age, pourcentage);
 					
 					int nb_hashtag= (nb * 100) / total_general;
-					for(i=0; i<nb_hashtag; i++){
+					for(int i=0; i<nb_hashtag; i++){
 						printf("#");
 					}
 					printf("/n");
