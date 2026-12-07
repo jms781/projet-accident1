@@ -1,5 +1,9 @@
-#ifndef CRASH_DATA_H
-#define CRASH_DATA_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
 
 // 1. Etage du bas : une victime liée à un véhicule
 typedef struct VictimNode {
