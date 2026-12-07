@@ -1,7 +1,7 @@
 #include "age_data.h"
 
 // ajoute 1 au bon compteur dans le chainon n
-void incrementer_compteur( Noeud *n, int type, int genre){
+void incrementer_compteur( NoeudAge *n, int type, int genre){
 	if(genre==1){
 		if(type==1) n->h_cond++;
 		if(type==2) n->h_pass++;
@@ -42,7 +42,7 @@ NoeudAge* ajouter_personne(NoeudAge *tete, int age, int type, int genre){
 	}
 }
 // compte le nombre de personnes dans un chainon correspondant aux filtres choisis
-int compter_noeud(Noeud *n, int	filtre_genre, int filtre_type){
+int compter_noeud(NoeudAge *n, int	filtre_genre, int filtre_type){
 	int total=0;
 	if(filtre_genre==0 || filtre_genre==1){
 		if(filtre_type==0 || filtre_type==1){
@@ -94,6 +94,7 @@ void lancerModeAge(char* nom_fichier){
 		test= test->suivant;
 	}
 	
+	
 	int continuer=1; //1= continuer, 0= quitter
 	while(continuer==1){
 		int filtre_genre=0;
@@ -102,7 +103,8 @@ void lancerModeAge(char* nom_fichier){
 		scanf("%d", &filtre_genre);
 		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : );
 		scanf("%d", &filtre_type);
-	    int total_general= 0;
+		
+		int total_general= 0;
 		NoeudAge *temp= tete;
 		while( temp!= NULL){
 			total_general= total_general + compter_noeud(temp, filtre_genre, filtre_type);
@@ -139,6 +141,8 @@ void lancerModeAge(char* nom_fichier){
 		free(supprimer);
 	}
 }
+						
+			
 	
 	
 	
