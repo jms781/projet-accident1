@@ -1,4 +1,4 @@
-# include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 //Un chainon= 1 age avec les 6 compteurs
