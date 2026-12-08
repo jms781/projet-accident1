@@ -9,7 +9,7 @@ int main(int argc, char **argv){
     }
 
     
-    FILE *f = fopen(argv[2], "r");
+    FILE *f = fopen("cy_crash_tech_big_shuffled.csv", "r");
     if(f == NULL){ 
         printf("erreur à l'ouverture du fichier !\n");
         exit(1);
@@ -18,19 +18,19 @@ int main(int argc, char **argv){
     // Tableau de 2005 à 2024 à 0
     Annee tab[20] = {0};
 
-    int annee, id_acc, loc, type, gravite, genre, naissance, trajet;
-    char id_veh[50]; // Chaine de caractères pour la colonne vehicle_id 
-
+    int annee, id_acc, loc, type, graviter, genre, naissance, trajet;
+    int id_veh;
+    
     // Mémoire du dernier accident lu pour ne pas compter plusieurs fois le même
     int dernier_id = 0;
     int derniere_annee = 0;
 
     char temp[1000];
     fgets(temp, 999, f);
-    while(fscanf(f, "%d;%d;%s;%d;%d;%d;%d;%d;%d", &annee, &id_acc, id_veh, &loc, &type, &gravite, &genre, &naissance, &trajet) == 9){
+    while(fscanf(f, "%d;%d;%s;%d;%d;%d;%d;%d;%d", &annee, &id_acc, &id_veh, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
 
         if(annee >= 2005 && annee <= 2024){
-            int i = annee - 2005; // Convertit l'année en indice (2005 -> 0)
+            int i = annee - 2005; // Transforme l'année en indice (2005 -> 0)
 
             // Si l'id ou l'année change c'est un nouvel accident
             if(id_acc != dernier_id || annee != derniere_annee){
@@ -38,16 +38,16 @@ int main(int argc, char **argv){
                 dernier_id = id_acc;      // Met a jour le dernier ID vu
                 derniere_annee = annee;   // Met a jour la dernière année vu
             }
-            if(gravite == 1){
+            if(graviter== 1){
                 tab[i].indemnes++;
             } 
-            else if(gravite == 2){
+            else if(graviter== 2){
                 tab[i].tues++;
             } 
-            else if(gravite == 3){
+            else if(graviter== 3){
                 tab[i].blesses_graves++;
             }
-            else if(gravite == 4){
+            else if(graviter== 4){
                 tab[i].blesses_legers++;
             } 
         }
@@ -64,7 +64,7 @@ int main(int argc, char **argv){
 void afficher_menu_annee(Annee tab[20]){
     int choix = -1;
     while(choix != 0){ // Boucle tant que l'utilisateur ne tape pas 0
-        printf("\nEntrez une annee (2005-2024) ou 0 pour quitter : ");
+        printf("\nEntrez une annee (entre 2005 et 2024) ou 0 pour quitter : ");
         scanf("%d", &choix);
 
         if(choix >= 2005 && choix <= 2024){ 
