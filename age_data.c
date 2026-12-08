@@ -96,8 +96,18 @@ void lancerModeAge(char* nom_fichier){
 	
 	int continuer=1; //1= continuer, 0= quitter
 	while(continuer==1){
-		int filtre_genre=0;
-		int filtre_type=0;
+		int filtre_genre = -1;
+        printf("\nFiltre genre ( 0: Tous, 1: Homme, 2: Femme ) : ");
+        while (scanf("%d", &filtre_genre) != 1 || filtre_genre < 0 || filtre_genre > 2) {
+            while (getchar() != '\n'); 
+            printf("Erreur veuillez taper 0, 1 ou 2 : ");
+        }
+		int filtre_type = -1;
+        printf("Filtre type ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton ) : ");
+        while (scanf("%d", &filtre_type) != 1 || filtre_type < 0 || filtre_type > 3) {
+            while (getchar() != '\n'); 
+            printf("Erreur veuillez taper 0, 1, 2 ou 3 : ");
+        }
 		printf("Filtre genre: ( 0: Tous, 1: Homme, 2: Femme ) : ");
 		scanf("%d", &filtre_genre);
 		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : ");
@@ -130,8 +140,11 @@ void lancerModeAge(char* nom_fichier){
 				temp= temp->suivant;
 			}
 		}
-		printf("Faire une autre recherche ? (1: oui, 0: non, quitter) : ");
-		scanf("%d", &continuer);
+		printf("\nFaire une autre recherche ? (1: oui, 0: non, quitter) : ");
+        while (scanf("%d", &continuer) != 1 || (continuer != 0 && continuer != 1)) {
+            while (getchar() != '\n'); 
+            printf("Erreur ! Tape 1 (oui) ou 0 (non) : ");
+        }
 	}
 	
 	while(tete!=NULL){
