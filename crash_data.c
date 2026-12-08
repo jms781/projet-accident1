@@ -1,227 +1,211 @@
 #include "crash_data.h"
 
-
-
-void add_victim(VehicleNode *vehicle, int age, int user_type, int gender, int severity) {
-    VictimNode *new_victim = malloc(sizeof(VictimNode));
-    if (!new_victim) {
-        perror("Erreur d'allocation memoire (VictimNode)");
-        exit(EXIT_FAILURE);
+void ajouterVictime(NoeudVehicule *veh, int age, int type, int genre, int graviter) {
+    NoeudVictime *nouvelle_victime = malloc(sizeof(NoeudVictime));
+    if (nouvelle_victime == NULL) {
+        printf("Erreur memoire\n");
+        exit(1);
     }
 
-    new_victim->age = age;
-    new_victim->user_type = user_type;
-    new_victim->gender = gender;
-    new_victim->severity = severity;
+    nouvelle_victime->age = age;
+    nouvelle_victime->type = type;
+    nouvelle_victime->genre = genre;
+    nouvelle_victime->graviter = graviter;
 
-    // Insertion en tete : O(1)
-    new_victim->next = vehicle->victims;
-    vehicle->victims = new_victim;
+    nouvelle_victime->suivant = veh->victimes;
+    veh->victimes = nouvelle_victime;
 }
 
-
-
-VehicleNode *get_or_add_vehicle(CrashNode *crash, const char *vehicle_id, int purpose) {
-    VehicleNode *curr = crash->vehicles;
-    while (curr != NULL) {
-        if (strcmp(curr->vehicle_id, vehicle_id) == 0) {
-            return curr;
+NoeudVehicule *obtenirOuAjouterVeh(NoeudAccident *accident, long long id_veh, int motif) {
+    NoeudVehicule *temp = accident->veh;
+    while (temp != NULL) {
+        if (temp->id_veh == id_veh) {
+            return temp;
         }
-        curr = curr->next;
+        temp = temp->suivant;
     }
 
-    VehicleNode *new_vehicle = malloc(sizeof(VehicleNode));
-    if (!new_vehicle) {
-        perror("Erreur d'allocation memoire (VehicleNode)");
-        exit(EXIT_FAILURE);
+    NoeudVehicule *nouveau_veh = malloc(sizeof(NoeudVehicule));
+    if (nouveau_veh == NULL) {
+        printf("Erreur memoire\n");
+        exit(1);
     }
 
-    strncpy(new_vehicle->vehicle_id, vehicle_id, sizeof(new_vehicle->vehicle_id) - 1);
-    new_vehicle->vehicle_id[sizeof(new_vehicle->vehicle_id) - 1] = '\0';
-    new_vehicle->purpose = purpose;
-    new_vehicle->victims = NULL;
+    nouveau_veh->id_veh = id_veh;
+    nouveau_veh->motif = motif;
+    nouveau_veh->victimes = NULL;
 
-    // Insertion en tete : O(1)
-    new_vehicle->next = crash->vehicles;
-    crash->vehicles = new_vehicle;
+    nouveau_veh->suivant = accident->veh;
+    accident->veh = nouveau_veh;
 
-    return new_vehicle;
+    return nouveau_veh;
 }
 
-
-
-
-
-void free_victims(VictimNode *head) {
-    VictimNode *tmp;
-    while (head != NULL) {
-        tmp = head;
-        head = head->next;
-        free(tmp);
+void libererVictimes(NoeudVictime *tete) {
+    NoeudVictime *temp;
+    while (tete != NULL) {
+        temp = tete;
+        tete = tete->suivant;
+        free(temp);
     }
 }
 
-void free_vehicles(VehicleNode *head) {
-    VehicleNode *tmp;
-    while (head != NULL) {
-        tmp = head;
-        head = head->next;
-        free_victims(tmp->victims);
-        free(tmp);
+void libererVehicules(NoeudVehicule *tete) {
+    NoeudVehicule *temp;
+    while (tete != NULL) {
+        temp = tete;
+        tete = tete->suivant;
+        libererVictimes(temp->victimes);
+        free(temp);
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-int avl_height(const CrashNode *node) {
-    return node ? node->height : 0;
-}
-
-int max_int(int a, int b) {
+int max2(int a, int b) {
     return (a > b) ? a : b;
 }
 
-void update_height(CrashNode *node) {
-    if (node) {
-        node->height = 1 + max_int(avl_height(node->left), avl_height(node->right));
+int min2(int a, int b) {
+    return (a < b) ? a : b;
+}
+
+int max3(int a, int b, int c) {
+    return max2(max2(a, b), c);
+}
+
+int min3(int a, int b, int c) {
+    return min2(min2(a, b), c);
+}
+
+NoeudAccident *creerArbre(long long cle) {
+    NoeudAccident *noeud = malloc(sizeof(NoeudAccident));
+    if (noeud == NULL) {
+        printf("Erreur memoire\n");
+        exit(1);
     }
+    noeud->cle = cle;
+    noeud->fg = NULL;
+    noeud->fd = NULL;
+    noeud->equilibre = 0;
+    noeud->veh = NULL;
+    return noeud;
 }
 
-int get_balance(const CrashNode *node) {
-    return node ? avl_height(node->left) - avl_height(node->right) : 0;
-}
-
-CrashNode *rotate_right(CrashNode *y) {
-    CrashNode *x = y->left;
-    CrashNode *t2 = x->right;
-
-    x->right = y;
-    y->left = t2;
-
-    update_height(y);
-    update_height(x);
-
-    return x;
-}
-
-CrashNode *rotate_left(CrashNode *x) {
-    CrashNode *y = x->right;
-    CrashNode *t2 = y->left;
-
-    y->left = x;
-    x->right = t2;
-
-    update_height(x);
-    update_height(y);
-
-    return y;
-}
-
-CrashNode *create_crash_node(long long key) {
-    CrashNode *node = calloc(1, sizeof(CrashNode));
-    if (!node) {
-        perror("Erreur d'allocation memoire (CrashNode)");
-        exit(EXIT_FAILURE);
-    }
-    node->key = key;
-    node->height = 1;
-    node->left = NULL;
-    node->right = NULL;
-    node->vehicles = NULL;
-    return node;
-}
-
-CrashNode *insert_crash_record(CrashNode *node, long long key,
-                               const char *vehicle_id, int purpose,
-                               int age, int user_type,
-                               int gender, int severity) {
-    if (node == NULL) {
-        CrashNode *new_node = create_crash_node(key);
-        VehicleNode *veh = get_or_add_vehicle(new_node, vehicle_id, purpose);
-        add_victim(veh, age, user_type, gender, severity);
-        return new_node;
-    }
-
-    if (key < node->key) {
-        node->left = insert_crash_record(node->left, key, vehicle_id, purpose,
-                                         age, user_type, gender, severity);
-    } else if (key > node->key) {
-        node->right = insert_crash_record(node->right, key, vehicle_id, purpose,
-                                          age, user_type, gender, severity);
+NoeudAccident *recherche(NoeudAccident *a, long long cle) {
+    if (a == NULL) {
+        return NULL;
+    } else if (a->cle == cle) {
+        return a;
+    } else if (cle < a->cle) {
+        return recherche(a->fg, cle);
     } else {
-        VehicleNode *veh = get_or_add_vehicle(node, vehicle_id, purpose);
-        add_victim(veh, age, user_type, gender, severity);
-        return node;
+        return recherche(a->fd, cle);
     }
-
-    update_height(node);
-    int balance = get_balance(node);
-
-    // Gauche-Gauche
-    if (balance > 1 && key < node->left->key) {
-        return rotate_right(node);
-    }
-
-    // Droite-Droite
-    if (balance < -1 && key > node->right->key) {
-        return rotate_left(node);
-    }
-
-    // Gauche-Droite
-    if (balance > 1 && key > node->left->key) {
-        node->left = rotate_left(node->left);
-        return rotate_right(node);
-    }
-
-    // Droite-Gauche
-    if (balance < -1 && key < node->right->key) {
-        node->right = rotate_right(node->right);
-        return rotate_left(node);
-    }
-
-    return node;
 }
 
-const CrashNode *search_crash_node(const CrashNode *root, long long key) {
-    const CrashNode *curr = root;
-    while (curr != NULL) {
-        if (key == curr->key) {
-            return curr;
-        } else if (key < curr->key) {
-            curr = curr->left;
+NoeudAccident *rotationGauche(NoeudAccident *a) {
+    NoeudAccident *pivot;
+    int eq_a, eq_p;
+
+    pivot = a->fd;
+    a->fd = pivot->fg;
+    pivot->fg = a;
+
+    eq_a = a->equilibre;
+    eq_p = pivot->equilibre;
+
+    a->equilibre = eq_a - max2(eq_p, 0) - 1;
+    pivot->equilibre = min3(eq_a - 2, eq_a + eq_p - 2, eq_p - 1);
+
+    a = pivot;
+    return a;
+}
+
+NoeudAccident *rotationDroite(NoeudAccident *a) {
+    NoeudAccident *pivot;
+    int eq_a, eq_p;
+
+    pivot = a->fg;
+    a->fg = pivot->fd;
+    pivot->fd = a;
+
+    eq_a = a->equilibre;
+    eq_p = pivot->equilibre;
+
+    a->equilibre = eq_a - min2(eq_p, 0) + 1;
+    pivot->equilibre = max3(eq_a + 2, eq_a + eq_p + 2, eq_p + 1);
+
+    a = pivot;
+    return a;
+}
+
+NoeudAccident *doubleRotationGauche(NoeudAccident *a) {
+    a->fd = rotationDroite(a->fd);
+    return rotationGauche(a);
+}
+
+NoeudAccident *doubleRotationDroite(NoeudAccident *a) {
+    a->fg = rotationGauche(a->fg);
+    return rotationDroite(a);
+}
+
+NoeudAccident *equilibrerAVL(NoeudAccident *a) {
+    if (a->equilibre >= 2) {
+        if (a->fd->equilibre >= 0) {
+            return rotationGauche(a);
         } else {
-            curr = curr->right;
+            return doubleRotationGauche(a);
+        }
+    } else if (a->equilibre <= -2) {
+        if (a->fg->equilibre <= 0) {
+            return rotationDroite(a);
+        } else {
+            return doubleRotationDroite(a);
         }
     }
-    return NULL;
+    return a;
 }
 
-void free_crash_avl(CrashNode *root) {
-    if (root == NULL) {
+NoeudAccident *insertionAVL(NoeudAccident *a, long long cle,
+                            long long id_veh, int motif,
+                            int age, int type, int genre, int graviter,
+                            int *h) {
+    if (a == NULL) {
+        *h = 1;
+        NoeudAccident *nouveau = creerArbre(cle);
+        NoeudVehicule *veh = obtenirOuAjouterVeh(nouveau, id_veh, motif);
+        ajouterVictime(veh, age, type, genre, graviter);
+        return nouveau;
+    } else if (cle < a->cle) {
+        a->fg = insertionAVL(a->fg, cle, id_veh, motif, age, type, genre, graviter, h);
+        *h = -(*h);
+    } else if (cle > a->cle) {
+        a->fd = insertionAVL(a->fd, cle, id_veh, motif, age, type, genre, graviter, h);
+    } else {
+        // L'accident existe deja : on ajoute le vehicule/la victime sans changer la hauteur
+        NoeudVehicule *veh = obtenirOuAjouterVeh(a, id_veh, motif);
+        ajouterVictime(veh, age, type, genre, graviter);
+        *h = 0;
+        return a;
+    }
+
+    if (*h != 0) {
+        a->equilibre = a->equilibre + *h;
+        a = equilibrerAVL(a);
+        if (a->equilibre == 0) {
+            *h = 0;
+        } else {
+            *h = 1;
+        }
+    }
+    return a;
+}
+
+void libererAVL(NoeudAccident *a) {
+    if (a == NULL) {
         return;
     }
-    free_crash_avl(root->left);
-    free_crash_avl(root->right);
-    free_vehicles(root->vehicles);
-    free(root);
+    libererAVL(a->fg);
+    libererAVL(a->fd);
+    libererVehicules(a->veh);
+    free(a);
 }
