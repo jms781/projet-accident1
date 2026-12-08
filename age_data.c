@@ -70,16 +70,15 @@ int compter_noeud(NoeudAge *n, int	filtre_genre, int filtre_type){
 }
 	
 void lancerModeAge(char* nom_fichier){
-	FILE *f= fopen(nom_fichier, "r");
+	FILE *f= fopen("cy_crash_tech_big_shuffled.csv", "r");
 	if(f==NULL){
 		exit(1);
 	}
 	char temp[1000];
 	fgets(temp, 999, f);
 	NoeudAge *tete=NULL;
-	int annee, id, loc, type, graviter, genre, naissance, trajet;
-	char vehicule[50];
-	while(fscanf(f, "%d;%d;%s;%d;%d;%d;%d;%d;%d", &annee, &id, vehicule, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
+	int annee, id_acc, id_veh, loc, type, graviter, genre, naissance, trajet;
+	while(fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_acc, &id_veh, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
 		int age= annee-naissance;
 		if(age>= 0 && age<=120){
 			tete= ajouter_personne(tete, age, type, genre);
@@ -114,7 +113,7 @@ void lancerModeAge(char* nom_fichier){
 		if(total_general==0){
 			printf("Aucune donnee");
 		}else{
-			printf(" Total concerne: %d personnes", total_general);
+			printf(" \n Total concerne: %d personnes \n", total_general);
 			temp=tete;
 			while(temp!=NULL){
 				int nb= compter_noeud(temp, filtre_genre, filtre_type);
@@ -126,7 +125,7 @@ void lancerModeAge(char* nom_fichier){
 					for(int i=0; i<nb_hashtag; i++){
 						printf("#");
 					}
-					printf("/n");
+					printf("\n");
 				}
 				temp= temp->suivant;
 			}
@@ -140,6 +139,11 @@ void lancerModeAge(char* nom_fichier){
 		tete=tete->suivant;
 		free(supprimer);
 	}
+}
+
+int main(int argc, char **argv){
+	lancerModeAge("cy_crash_tech_big_shuffled.csv");
+	return 0;
 }
 						
 			
