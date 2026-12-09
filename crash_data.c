@@ -16,7 +16,7 @@ void ajouterVictime(NoeudVehicule *veh, int age, int type, int genre, int gravit
     veh->victimes = nouvelle_victime;
 }
 
-NoeudVehicule *obtenirOuAjouterVeh(NoeudAccident *accident, long long id_veh, int motif) {
+NoeudVehicule *ajouterVehicule(NoeudAccident *accident, long long id_veh, int motif) {
     NoeudVehicule *temp = accident->veh;
     while (temp != NULL) {
         if (temp->id_veh == id_veh) {
@@ -165,24 +165,24 @@ NoeudAccident *equilibrerAVL(NoeudAccident *a) {
     return a;
 }
 
-NoeudAccident *insertionAVL(NoeudAccident *a, long long cle,
+NoeudAccident *insertAVL(NoeudAccident *a, long long cle,
                             long long id_veh, int motif,
                             int age, int type, int genre, int graviter,
                             int *h) {
     if (a == NULL) {
         *h = 1;
         NoeudAccident *nouveau = creerArbre(cle);
-        NoeudVehicule *veh = obtenirOuAjouterVeh(nouveau, id_veh, motif);
+        NoeudVehicule *veh = ajouterVeh(nouveau, id_veh, motif);
         ajouterVictime(veh, age, type, genre, graviter);
         return nouveau;
     } else if (cle < a->cle) {
-        a->fg = insertionAVL(a->fg, cle, id_veh, motif, age, type, genre, graviter, h);
+        a->fg = insertAVL(a->fg, cle, id_veh, motif, age, type, genre, graviter, h);
         *h = -(*h);
     } else if (cle > a->cle) {
-        a->fd = insertionAVL(a->fd, cle, id_veh, motif, age, type, genre, graviter, h);
+        a->fd = insertAVL(a->fd, cle, id_veh, motif, age, type, genre, graviter, h);
     } else {
         // L'accident existe deja : on ajoute le vehicule/la victime sans changer la hauteur
-        NoeudVehicule *veh = obtenirOuAjouterVeh(a, id_veh, motif);
+        NoeudVehicule *veh = ajouterVeh(a, id_veh, motif);
         ajouterVictime(veh, age, type, genre, graviter);
         *h = 0;
         return a;
