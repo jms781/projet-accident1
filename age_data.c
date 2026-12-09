@@ -88,10 +88,10 @@ void lancerModeAge(char* nom_fichier){
 	
 	// Verification si la liste chainee marche
 	NoeudAge *test= tete;
-	while(test!=NULL){
-		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d " , test->age, test->h_cond, test->f_piet);
+	/*while(test!=NULL){
+		printf("Age: %d , H_Conducteur=%d, F_Pieton=%d \n" , test->age, test->h_cond, test->f_piet);
 		test= test->suivant;
-	}
+	}*/
 	
 	//On demande les filtres et on affiche les résultats
 	int continuer=1; //1= continuer, 0= quitter
@@ -149,12 +149,7 @@ void lancerModeAge(char* nom_fichier){
 		free(supprimer);
 	}
 }
-
-int main(int argc, char **argv){
-	lancerModeAge("cy_crash_tech_big_shuffled.csv");
-	return 0;
-}
-						
+					
 			
 	
 	
