@@ -69,7 +69,7 @@ int compter_noeud(NoeudAge *n, int	filtre_genre, int filtre_type){
 	return total;
 }
 	
-void lancerModeAge(char* nom_fichier){
+void lancerModeAge(){
 	FILE *f= fopen("cy_crash_tech_big_shuffled.csv", "r");
 	if(f==NULL){
 		exit(1);
