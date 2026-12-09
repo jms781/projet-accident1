@@ -16,7 +16,7 @@ void ajouterVictime(NoeudVehicule *veh, int age, int type, int genre, int gravit
     veh->victimes = nouvelle_victime;
 }
 
-NoeudVehicule *ajouterVehicule(NoeudAccident *accident, long long id_veh, int motif) {
+NoeudVehicule *ajouterVeh(NoeudAccident *accident, long long id_veh, int motif) {
     NoeudVehicule *temp = accident->veh;
     while (temp != NULL) {
         if (temp->id_veh == id_veh) {
