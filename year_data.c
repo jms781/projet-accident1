@@ -38,6 +38,7 @@ int main(int argc, char **argv){
                 dernier_id = id_acc;      // Met a jour le dernier ID vu
                 derniere_annee = annee;   // Met a jour la dernière année vu
             }
+            // Ajoute la personne dans la bonne catégorie de gravité
             if(graviter== 1){
                 tab[i].indemnes++;
             } 
@@ -55,18 +56,20 @@ int main(int argc, char **argv){
 
     fclose(f);
 
-    afficher_menu_annee(tab); // Lance le menu en lui envoyant le tableau rempli
+    afficher_menu_annee(tab);
 
     return 0;
 }
 
 // Affiche le menu pour consulter une année
 void afficher_menu_annee(Annee tab[20]){
-    int choix = -1;
-    while(choix != 0){ // Boucle tant que l'utilisateur ne tape pas 0
+    int choix = -1; //-1 car ça force l'utilisateur à faire un choix
+    while(choix != 0){ 
         printf("\nEntrez une annee (entre 2005 et 2024) ou 0 pour quitter : ");
-        scanf("%d", &choix);
-
+        while(scanf("%d", &choix) != 1){
+            while(getchar() != '\n'); 
+            printf("Erreur : veuillez entrer un nombre (entre 2005 et 2024, ou 0 pour quitter) : ");
+        }
         if(choix >= 2005 && choix <= 2024){ 
             int i = choix - 2005;           
             printf("Annee %d :\n", choix);
