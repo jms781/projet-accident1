@@ -9,5 +9,7 @@ int f_cond, f_pass, f_piet;
 struct NoeudAge *suivant;
 }NoeudAge;
 
-
-void lancerModeAge(char* nom_fichier);
+void incrementer_compteur(NoeudAge *noeud, int type, int genre);
+NoeudAge* ajouter_personne(NoeudAge *tete, int age, int type, int genre);
+int compter_noeud(NoeudAge *noeud, int filtre_genre, int filtre_type);
+void lancerModeAge();
