@@ -1,6 +1,6 @@
 #include "age_data.h"
 
-// ajoute 1 au bon compteur dans le chainon n
+// Ajoute 1 au bon compteur dans le chainon n
 void incrementer_compteur( NoeudAge *n, int type, int genre){
 	if(genre==1){
 		if(type==1) n->h_cond++;
@@ -13,7 +13,7 @@ void incrementer_compteur( NoeudAge *n, int type, int genre){
 	}
 }
 
-//Cherche l'age dans la liste triée
+//Ajoute une personne dans la liste chainée triée
 NoeudAge* ajouter_personne(NoeudAge *tete, int age, int type, int genre){
 	NoeudAge *precedent=NULL;
 	NoeudAge *temp=tete;
@@ -41,7 +41,7 @@ NoeudAge* ajouter_personne(NoeudAge *tete, int age, int type, int genre){
 		return tete;
 	}
 }
-// compte le nombre de personnes dans un chainon correspondant aux filtres choisis
+// Compte le nombre de personnes dans un chainon correspondant aux filtres choisis
 int compter_noeud(NoeudAge *n, int	filtre_genre, int filtre_type){
 	int total=0;
 	if(filtre_genre==0 || filtre_genre==1){
@@ -93,10 +93,10 @@ void lancerModeAge(char* nom_fichier){
 		test= test->suivant;
 	}
 	
-	
+	//On demande les filtres et on affiche les résultats
 	int continuer=1; //1= continuer, 0= quitter
 	while(continuer==1){
-		int filtre_genre = -1;
+		int filtre_genre = -1; //-1 car ça force l'utilisateur à faire un choix
         printf("\nFiltre genre ( 0: Tous, 1: Homme, 2: Femme ) : ");
         while (scanf("%d", &filtre_genre) != 1 || filtre_genre < 0 || filtre_genre > 2) {
             while (getchar() != '\n'); 
@@ -108,18 +108,14 @@ void lancerModeAge(char* nom_fichier){
             while (getchar() != '\n'); 
             printf("Erreur veuillez taper 0, 1, 2 ou 3 : ");
         }
-		printf("Filtre genre: ( 0: Tous, 1: Homme, 2: Femme ) : ");
-		scanf("%d", &filtre_genre);
-		printf("Filtre type: ( 0: Tous, 1: Conducteur, 2: Passager, 3: Pieton) : ");
-		scanf("%d", &filtre_type);
-		
+		//Calcule le total de personnes correspondant aux filtres 
 		int total_general= 0;
 		NoeudAge *temp= tete;
 		while( temp!= NULL){
 			total_general= total_general + compter_noeud(temp, filtre_genre, filtre_type);
 			temp=temp->suivant;
 		}
-		
+		//Affichage 
 		if(total_general==0){
 			printf("Aucune donnee");
 		}else{
@@ -146,7 +142,7 @@ void lancerModeAge(char* nom_fichier){
             printf("Erreur ! Tape 1 (oui) ou 0 (non) : ");
         }
 	}
-	
+	//on libère la mémoire de la liste chainée
 	while(tete!=NULL){
 		NoeudAge *supprimer= tete;
 		tete=tete->suivant;
