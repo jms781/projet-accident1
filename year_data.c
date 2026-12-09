@@ -6,9 +6,7 @@ int main(int argc, char **argv){
     if(argc != 3){
         printf("erreur dans le nombre d'arguments !\n");
         exit(1); 
-    }
-
-    
+    }  
     FILE *f = fopen("cy_crash_tech_big_shuffled.csv", "r");
     if(f == NULL){ 
         printf("erreur à l'ouverture du fichier !\n");
@@ -17,18 +15,15 @@ int main(int argc, char **argv){
 
     // Tableau de 2005 à 2024 à 0
     Annee tab[20] = {0};
-
     int annee, id_acc, loc, type, graviter, genre, naissance, trajet;
     int id_veh;
     
     // Mémoire du dernier accident lu pour ne pas compter plusieurs fois le même
     int dernier_id = 0;
     int derniere_annee = 0;
-
     char temp[1000];
     fgets(temp, 999, f);
     while(fscanf(f, "%d;%d;%s;%d;%d;%d;%d;%d;%d", &annee, &id_acc, &id_veh, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
-
         if(annee >= 2005 && annee <= 2024){
             int i = annee - 2005; // Transforme l'année en indice (2005 -> 0)
 
