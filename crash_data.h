@@ -1,6 +1,3 @@
-#ifndef CRASH_DATA_H
-#define CRASH_DATA_H
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,4 +53,3 @@ void libererAVL(NoeudAccident *a);
 
 int executerDonneesAccident(const char *nom_fichier);
 
-#endif
