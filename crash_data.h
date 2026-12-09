@@ -30,7 +30,7 @@ typedef struct NoeudAccident {
 
 // Gestion des listes chainées (véhicules et victimes)
 void ajouterVictime(NoeudVehicule *veh, int age, int type, int genre, int graviter);
-NoeudVehicule *obtenirOuAjouterVeh(NoeudAccident *accident, long long id_veh, int motif);
+NoeudVehicule *ajouterVeh(NoeudAccident *accident, long long id_veh, int motif);
 void libererVictimes(NoeudVictime *tete);
 void libererVehicules(NoeudVehicule *tete);
 
@@ -48,7 +48,7 @@ NoeudAccident *rotationDroite(NoeudAccident *a);
 NoeudAccident *doubleRotationGauche(NoeudAccident *a);
 NoeudAccident *doubleRotationDroite(NoeudAccident *a);
 NoeudAccident *equilibrerAVL(NoeudAccident *a);
-NoeudAccident *insertionAVL(NoeudAccident *a, long long cle, long long id_veh, int motif, int age, int type, int genre, int graviter, int *h);
+NoeudAccident *insertAVL(NoeudAccident *a, long long cle, long long id_veh, int motif, int age, int type, int genre, int graviter, int *h);
 void libererAVL(NoeudAccident *a);
 
 int executerDonneesAccident(const char *nom_fichier);
