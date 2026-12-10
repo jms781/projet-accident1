@@ -23,9 +23,9 @@ void afficher_menu_annee(Annee tab[20]){
     }
 }
 
-void lancerModeAnnee(){
+void lancerModeAnnee(char *fichier){
 
-    FILE *f = fopen("cy_crash_tech_big_shuffled.csv", "r");
+    FILE *f = fopen(fichier, "r");
     if(f == NULL){ 
         printf("erreur à l'ouverture du fichier !\n");
         exit(1);
