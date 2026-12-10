@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// 1. Etage du bas : une victime liée à un véhicule
+
 typedef struct NoeudVictime {
     int age;
     int type;
@@ -15,7 +15,7 @@ typedef struct NoeudVictime {
 
 
 
-// 2. Etage du milieu : un véhicule impliqué dans l'accident
+
 typedef struct NoeudVehicule {
     long long id_veh;
     int motif;
@@ -26,8 +26,6 @@ typedef struct NoeudVehicule {
 
 
 
-
-// 3. Etage du haut : un noeud de l'AVL représentant un accident
 typedef struct NoeudAccident {
     long long cle;                 // elmt
     int equilibre;                 // hauteur(fd) - hauteur(fg)
@@ -35,10 +33,6 @@ typedef struct NoeudAccident {
     struct NoeudAccident *fg;      
     struct NoeudAccident *fd;     
 } NoeudAccident;
-
-
-
-
 
 
 
