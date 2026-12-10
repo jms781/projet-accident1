@@ -1,5 +1,3 @@
-# projet-accident1
-
 # Crash Tech
 
 Crash Tech est un programme d'analyse de statistiques sur les accidents de la route survenus en France entre 2005 et 2024, développé en langage C.
