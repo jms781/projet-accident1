@@ -309,20 +309,31 @@ void afficherAccident(NoeudAccident *a) {
 
 void lancerModeCrash() {
     NoeudAccident *racine = chargerAVL("cy_crash_tech_big_shuffled.csv");
+    if (racine == NULL) {
+        return;
+    }
 
     int annee;
     long long id_acc;
 
     while (1) {
         printf("\nAnnee (0 pour quitter) : ");
-        if (scanf("%d", &annee) != 1 || annee == 0) {
+        while (scanf("%d", &annee) != 1) {
+            while (getchar() != '\n');
+            printf("Erreur ! Entrez une annee valide (ou 0 pour quitter) : ");
+        }
+        while (getchar() != '\n');
+
+        if (annee == 0) {
             break;
         }
 
         printf("ID de l'accident : ");
-        if (scanf("%lld", &id_acc) != 1) {
-            break;
+        while (scanf("%lld", &id_acc) != 1) {
+            while (getchar() != '\n');
+            printf("Erreur ! Entrez un ID d'accident valide : ");
         }
+        while (getchar() != '\n');
 
         long long cle = (long long)annee * 100000000LL + id_acc;
         NoeudAccident *res = recherche(racine, cle);
@@ -331,13 +342,6 @@ void lancerModeCrash() {
 
     libererAVL(racine);
 }
-
-
-
-
-
-
-
 
 
 

@@ -26,6 +26,8 @@ typedef struct NoeudVehicule {
 
 
 
+
+
 typedef struct NoeudAccident {
     long long cle;                 // elmt
     int equilibre;                 // hauteur(fd) - hauteur(fg)
@@ -33,6 +35,8 @@ typedef struct NoeudAccident {
     struct NoeudAccident *fg;      
     struct NoeudAccident *fd;     
 } NoeudAccident;
+
+
 
 
 
