@@ -1,5 +1,8 @@
 #include "crash_data.h"
 
+
+
+
 void ajouterVictime(NoeudVehicule *veh, int age, int type, int genre, int graviter) {
     NoeudVictime *nouvelle_victime = malloc(sizeof(NoeudVictime));
     if (nouvelle_victime == NULL) {
@@ -15,6 +18,8 @@ void ajouterVictime(NoeudVehicule *veh, int age, int type, int genre, int gravit
     nouvelle_victime->suivant = veh->victimes;
     veh->victimes = nouvelle_victime;
 }
+
+
 
 NoeudVehicule *ajouterVeh(NoeudAccident *accident, long long id_veh, int motif) {
     NoeudVehicule *temp = accident->veh;
@@ -41,6 +46,8 @@ NoeudVehicule *ajouterVeh(NoeudAccident *accident, long long id_veh, int motif) 
     return nouveau_veh;
 }
 
+
+
 void libererVictimes(NoeudVictime *tete) {
     NoeudVictime *temp;
     while (tete != NULL) {
@@ -49,6 +56,7 @@ void libererVictimes(NoeudVictime *tete) {
         free(temp);
     }
 }
+
 
 void libererVehicules(NoeudVehicule *tete) {
     NoeudVehicule *temp;
@@ -59,6 +67,9 @@ void libererVehicules(NoeudVehicule *tete) {
         free(temp);
     }
 }
+
+
+
 
 int max2(int a, int b) {
     return (a > b) ? a : b;
@@ -72,9 +83,17 @@ int max3(int a, int b, int c) {
     return max2(max2(a, b), c);
 }
 
+
 int min3(int a, int b, int c) {
     return min2(min2(a, b), c);
 }
+
+
+
+
+
+
+
 
 NoeudAccident *creerArbre(long long cle) {
     NoeudAccident *noeud = malloc(sizeof(NoeudAccident));
@@ -90,6 +109,9 @@ NoeudAccident *creerArbre(long long cle) {
     return noeud;
 }
 
+
+
+
 NoeudAccident *recherche(NoeudAccident *a, long long cle) {
     if (a == NULL) {
         return NULL;
@@ -101,6 +123,8 @@ NoeudAccident *recherche(NoeudAccident *a, long long cle) {
         return recherche(a->fd, cle);
     }
 }
+
+
 
 NoeudAccident *rotationGauche(NoeudAccident *a) {
     NoeudAccident *pivot;
@@ -120,6 +144,8 @@ NoeudAccident *rotationGauche(NoeudAccident *a) {
     return a;
 }
 
+
+
 NoeudAccident *rotationDroite(NoeudAccident *a) {
     NoeudAccident *pivot;
     int eq_a, eq_p;
@@ -138,15 +164,18 @@ NoeudAccident *rotationDroite(NoeudAccident *a) {
     return a;
 }
 
+
 NoeudAccident *doubleRotationGauche(NoeudAccident *a) {
     a->fd = rotationDroite(a->fd);
     return rotationGauche(a);
 }
 
+
 NoeudAccident *doubleRotationDroite(NoeudAccident *a) {
     a->fg = rotationGauche(a->fg);
     return rotationDroite(a);
 }
+
 
 NoeudAccident *equilibrerAVL(NoeudAccident *a) {
     if (a->equilibre >= 2) {
@@ -164,6 +193,11 @@ NoeudAccident *equilibrerAVL(NoeudAccident *a) {
     }
     return a;
 }
+
+
+
+
+
 
 NoeudAccident *insertAVL(NoeudAccident *a, long long cle,
                             long long id_veh, int motif,
@@ -200,6 +234,10 @@ NoeudAccident *insertAVL(NoeudAccident *a, long long cle,
     return a;
 }
 
+
+
+
+
 void libererAVL(NoeudAccident *a) {
     if (a == NULL) {
         return;
@@ -209,3 +247,99 @@ void libererAVL(NoeudAccident *a) {
     libererVehicules(a->veh);
     free(a);
 }
+
+
+
+
+NoeudAccident *chargerAVL(const char *nom_fichier) {
+    FILE *f = fopen("cy_crash_tech_big_shuffled.csv", "r");
+    if (f == NULL) {
+        exit(1);
+    }
+
+    char temp[1000];
+    fgets(temp, 999, f);
+
+    NoeudAccident *racine = NULL;
+    int annee, loc, type, graviter, genre, naissance, trajet;
+    long long id_acc, id_veh;
+    int h = 0;
+
+    while (fscanf(f, "%d;%lld;%lld;%d;%d;%d;%d;%d;%d",
+                  &annee, &id_acc, &id_veh, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9) {
+        int age = annee - naissance;
+        if (age < 0 || age > 120) {
+            age = -1; // Age non renseigne, mais on garde la victime dans l'accident
+        }
+
+        long long cle = (long long)annee * 100000000LL + id_acc;
+        h = 0;
+        racine = insertAVL(racine, cle, id_veh, trajet, age, type, genre, graviter, &h);
+    }
+
+    fclose(f);
+    return racine;
+}
+
+
+
+
+void afficherAccident(NoeudAccident *a) {
+    if (a == NULL) {
+        printf("Accident introuvable.\n");
+        return;
+    }
+
+    NoeudVehicule *veh = a->veh;
+    while (veh != NULL) {
+        printf("\nVehicule %lld (trajet : %d)\n", veh->id_veh, veh->motif);
+
+        NoeudVictime *vic = veh->victimes;
+        while (vic != NULL) {
+            printf("  - Type : %d | Genre : %d | Age : %d | Gravite : %d\n",
+                   vic->type, vic->genre, vic->age, vic->graviter);
+            vic = vic->suivant;
+        }
+        veh = veh->suivant;
+    }
+}
+
+
+
+
+void lancerModeCrash() {
+    NoeudAccident *racine = chargerAVL("cy_crash_tech_big_shuffled.csv");
+
+    int annee;
+    long long id_acc;
+
+    while (1) {
+        printf("\nAnnee (0 pour quitter) : ");
+        if (scanf("%d", &annee) != 1 || annee == 0) {
+            break;
+        }
+
+        printf("ID de l'accident : ");
+        if (scanf("%lld", &id_acc) != 1) {
+            break;
+        }
+
+        long long cle = (long long)annee * 100000000LL + id_acc;
+        NoeudAccident *res = recherche(racine, cle);
+        afficherAccident(res);
+    }
+
+    libererAVL(racine);
+}
+
+
+
+
+
+
+
+
+
+
+
+  
