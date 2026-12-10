@@ -12,4 +12,4 @@ typedef struct {
 } Annee;
 
 void afficher_menu_annee(Annee tab[]);
-
+void lancerModeAnnee();
