@@ -72,22 +72,46 @@ void libererVehicules(NoeudVehicule *tete) {
 
 
 int max2(int a, int b) {
-    return (a > b) ? a : b;
+    if (a > b) {
+        return a;
+    } 
+    else {
+        return b;
+    }
 }
 
 int min2(int a, int b) {
-    return (a < b) ? a : b;
+    if (a < b) {
+        return a;
+    } 
+    else {
+        return b;
+    }
 }
 
 int max3(int a, int b, int c) {
-    return max2(max2(a, b), c);
+    if (a >= b && a >= c) {
+        return a;
+    } 
+    else if (b >= a && b >= c) {
+        return b;
+    } 
+    else {
+        return c;
+    }
 }
-
 
 int min3(int a, int b, int c) {
-    return min2(min2(a, b), c);
+    if (a <= b && a <= c) {
+        return a;
+    } 
+    else if (b <= a && b <= c) {
+        return b;
+    } 
+    else {
+        return c;
+    }
 }
-
 
 
 
