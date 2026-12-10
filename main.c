@@ -6,6 +6,10 @@
 
 
 int main (int argc, char **argv){
+	if(argc!=3){
+		printf(" erreur dans le nombre d'arguments!");
+		exit(1);
+	}
 	int choix= -1; //-1 pour forcer l'utilisateur à faire un choix
 	while(choix!=0){
 		printf("1: Statistiques par annee\n");
