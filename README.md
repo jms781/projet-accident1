@@ -4,7 +4,7 @@
 
 Crash Tech est un programme d'analyse de statistiques sur les accidents de la route survenus en France entre 2005 et 2024, développé en langage C.
 
-Le but du programme est de filtrer, ranger et traiter un fichier de données au format `.csv` (colonnes séparées par des points-virgules `;`) afin d'afficher les statistiques demandées par l'utilisateur.
+Le but du programme est de filtrer, ranger et traiter un fichier de données au format `.csv` afin d'afficher les statistiques demandées par l'utilisateur.
 
 Le projet a été réalisé de manière modulaire, avec plusieurs fichiers séparés (`.c` et `.h`) afin de rendre le code plus clair, plus organisé et plus facile à maintenir.
 
