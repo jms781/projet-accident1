@@ -1,10 +1,30 @@
 #include "year_data.h" 
 
-int main(int argc, char **argv){
-    if(argc != 3){
-        printf("erreur dans le nombre d'arguments !\n");
-        exit(1); 
-    }  
+// Affiche le menu pour consulter une année
+void afficher_menu_annee(Annee tab[20]){
+    int choix = -1; //-1 car ça force l'utilisateur à faire un choix
+    while(choix != 0){ 
+        printf("\nEntrez une annee (entre 2005 et 2024) ou 0 pour quitter : ");
+        while(scanf("%d", &choix) != 1){
+            while(getchar() != '\n'); 
+            printf("Erreur : veuillez entrer un nombre (entre 2005 et 2024, ou 0 pour quitter) : ");
+        }
+        if(choix >= 2005 && choix <= 2024){ 
+            int i = choix - 2005;           
+            printf("Annee %d :\n", choix);
+            printf("  Accidents      : %d\n", tab[i].nb_accidents);
+            printf("  Indemnes       : %d\n", tab[i].indemnes);
+            printf("  Tues           : %d\n", tab[i].tues);
+            printf("  Blesses graves : %d\n", tab[i].blesses_graves);
+            printf("  Blesses legers : %d\n", tab[i].blesses_legers);
+        } else if(choix != 0){ // Si l'année n'existe pas et différente de 0
+            printf("Annee invalide !\n");
+        }
+    }
+}
+
+void lancerModeAnnee(){
+
     FILE *f = fopen("cy_crash_tech_big_shuffled.csv", "r");
     if(f == NULL){ 
         printf("erreur à l'ouverture du fichier !\n");
@@ -21,7 +41,7 @@ int main(int argc, char **argv){
     int derniere_annee = 0;
     char temp[1000];
     fgets(temp, 999, f);
-    while(fscanf(f, "%d;%d;%s;%d;%d;%d;%d;%d;%d", &annee, &id_acc, &id_veh, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
+    while(fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &id_acc, &id_veh, &loc, &type, &graviter, &genre, &naissance, &trajet) == 9){
         if(annee >= 2005 && annee <= 2024){
             int i = annee - 2005; // Transforme l'année en indice (2005 -> 0)
 
@@ -51,28 +71,5 @@ int main(int argc, char **argv){
 
     afficher_menu_annee(tab);
 
-    return 0;
-}
 
-// Affiche le menu pour consulter une année
-void afficher_menu_annee(Annee tab[20]){
-    int choix = -1; //-1 car ça force l'utilisateur à faire un choix
-    while(choix != 0){ 
-        printf("\nEntrez une annee (entre 2005 et 2024) ou 0 pour quitter : ");
-        while(scanf("%d", &choix) != 1){
-            while(getchar() != '\n'); 
-            printf("Erreur : veuillez entrer un nombre (entre 2005 et 2024, ou 0 pour quitter) : ");
-        }
-        if(choix >= 2005 && choix <= 2024){ 
-            int i = choix - 2005;           
-            printf("Annee %d :\n", choix);
-            printf("  Accidents      : %d\n", tab[i].nb_accidents);
-            printf("  Indemnes       : %d\n", tab[i].indemnes);
-            printf("  Tues           : %d\n", tab[i].tues);
-            printf("  Blesses graves : %d\n", tab[i].blesses_graves);
-            printf("  Blesses legers : %d\n", tab[i].blesses_legers);
-        } else if(choix != 0){ // Si l'année n'existe pas et différente de 0
-            printf("Annee invalide !\n");
-        }
-    }
 }
