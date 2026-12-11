@@ -228,13 +228,12 @@ NoeudAccident* insertAVL(NoeudAccident *a, long long cle, long long id_veh, int 
 
 // Libère la mémoire de l'AVL
 void libererAVL(NoeudAccident *a){
-	if(a == NULL){
-		return;
+	if(a != NULL){
+		libererAVL(a->fg);
+		libererAVL(a->fd);
+		libererVehicules(a->veh);
+		free(a);
 	}
-	libererAVL(a->fg);
-	libererAVL(a->fd);
-	libererVehicules(a->veh);
-	free(a);
 }
 
 // Lit le fichier et remplit l'AVL
