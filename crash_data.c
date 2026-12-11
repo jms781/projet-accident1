@@ -273,7 +273,7 @@ void afficherAccident(NoeudAccident *a){
 		printf("\nVehicule %lld (trajet : %d)\n", veh->id_veh, veh->motif);
 		NoeudVictime *vic= veh->victimes;
 		while(vic != NULL){
-			printf("  - Type : %d | Genre : %d | Age : %d | Gravite : %d\n", vic->type, vic->genre, vic->age, vic->graviter);
+			printf("Type : %d | Genre : %d | Age : %d | Gravite : %d\n", vic->type, vic->genre, vic->age, vic->graviter);
 			vic= vic->suivant;
 		}
 	veh= veh->suivant;
